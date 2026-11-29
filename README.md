@@ -54,7 +54,22 @@ python -m unittest test_generate_bookshelf.py
 
 ## How It Works
 
-The script reads the exported CSV, filters out private books (those tagged with excluded tags), computes reading statistics, and generates a single self-contained HTML file with all styles inlined. The generated page is deployed to GitHub Pages via the `CNAME` configuration.
+The script reads the exported CSV, filters out private books (those tagged with excluded tags), computes reading statistics, and generates a single self-contained HTML file with all styles inlined.
+
+## Deployment
+
+`just update` commits the regenerated `index.html` and pushes it to `main`. That push runs the Deploy workflow (`.github/workflows/deploy.yml`), which copies `index.html` into `_site/` and deploys it with `wrangler deploy` to `bookshelf`, a Cloudflare Worker with only static assets (`wrangler.toml`). Only `index.html` is uploaded, so the script, tests and the rest of the repo are never served.
+
+The Worker has no `workers.dev` address. It answers only through its route on `bookshelf.michaelwarkentin.com`, which [mwarkentin/infra](https://github.com/mwarkentin/infra) manages along with the DNS record, the deploy token and this repo's `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID` variable. The workflow is skipped until that variable is set. Keep `routes` out of `wrangler.toml`, so wrangler leaves the route alone.
+
+GitHub Pages still serves the same `index.html` from the repo root (the `CNAME` file) as a fallback during the move. Moving back is one infra change: making the `bookshelf` record DNS-only again. Once nothing has needed moving back for a week or two, delete `CNAME`, remove the custom domain from the repository's Pages settings and turn Pages off.
+
+To roll back a bad deploy without a new commit:
+
+```sh
+npx wrangler@4.151.0 deployments list
+npx wrangler@4.151.0 rollback <version-id> --message "Back to <commit>"
+```
 
 ## License
 
