@@ -1,0 +1,19 @@
+# bookshelf.michaelwarkentin.com, served as static assets by the bookshelf
+# Worker: index.html as generate_bookshelf.py writes it, with no code. The
+# Deploy workflow (.github/workflows/deploy.yml) copies it into _site/ and
+# runs `wrangler deploy` on every push to main. Only index.html goes in, so
+# the script, tests and the rest of the repo are never served.
+#
+# GitHub Pages keeps serving the same index.html from the repo root (the
+# CNAME file) as the fallback for a week or two after the move.
+name = "bookshelf"
+compatibility_date = "2026-10-01"
+
+# No workers.dev address: the site answers only through a Workers route on
+# bookshelf.michaelwarkentin.com, made by OpenTofu in mwarkentin/infra. Keep
+# `routes` out of here, so wrangler leaves that route alone.
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "_site"

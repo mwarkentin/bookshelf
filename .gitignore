@@ -219,3 +219,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Wrangler: the staged site and its local state
+_site/
+.wrangler/
