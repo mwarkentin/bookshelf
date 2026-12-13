@@ -62,8 +62,6 @@ The script reads the exported CSV, filters out private books (those tagged with 
 
 The Worker has no `workers.dev` address. It answers only through its route on `bookshelf.michaelwarkentin.com`, which [mwarkentin/infra](https://github.com/mwarkentin/infra) manages along with the DNS record, the deploy token and this repo's `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID` variable. The workflow is skipped until that variable is set. Keep `routes` out of `wrangler.toml`, so wrangler leaves the route alone.
 
-GitHub Pages still serves the same `index.html` from the repo root (the `CNAME` file) as a fallback during the move. Moving back is one infra change: making the `bookshelf` record DNS-only again. Once nothing has needed moving back for a week or two, delete `CNAME`, remove the custom domain from the repository's Pages settings and turn Pages off.
-
 To roll back a bad deploy without a new commit:
 
 ```sh
