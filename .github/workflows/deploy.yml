@@ -1,8 +1,8 @@
 name: Deploy
 
-# The site served as static assets by the bookshelf Worker (wrangler.toml)
-# instead of GitHub Pages. It deploys the committed index.html on every push
-# to main, so `just update` deploys as it always has.
+# The site served as static assets by the bookshelf Worker (wrangler.toml).
+# It deploys the committed index.html on every push to main, so `just update`
+# deploys it.
 #
 # It runs once the CLOUDFLARE_ACCOUNT_ID repository variable is set, along
 # with the CLOUDFLARE_API_TOKEN secret (both by mwarkentin/infra,

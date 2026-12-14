@@ -3,9 +3,6 @@
 # Deploy workflow (.github/workflows/deploy.yml) copies it into _site/ and
 # runs `wrangler deploy` on every push to main. Only index.html goes in, so
 # the script, tests and the rest of the repo are never served.
-#
-# GitHub Pages keeps serving the same index.html from the repo root (the
-# CNAME file) as the fallback for a week or two after the move.
 name = "bookshelf"
 compatibility_date = "2026-10-01"
 
